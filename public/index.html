@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroSend - Premium Automated Email Campaign Tool</title>
+  <link rel="stylesheet" href="style.css?v=1.0.3">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Animated Background Mesh Blobs -->
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+  <div class="bg-blob bg-blob-3"></div>
+
+  <!-- App Shell -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4Z"/></svg>
+        <span class="brand-text">AeroSend</span>
+      </div>
+      
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-tab="dashboard">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Dashboard
+        </a>
+        <a href="#" class="nav-item" data-tab="campaigns">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          Campaigns
+        </a>
+        <a href="#" class="nav-item" data-tab="finder">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Email Finder
+        </a>
+        <a href="#" class="nav-item" data-tab="autopilot" style="position: relative;">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Autopilot
+          <span class="pulse-badge-sidebar"></span>
+        </a>
+        <a href="#" class="nav-item" data-tab="deals">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Deals Board
+        </a>
+        <a href="#" class="nav-item" data-tab="senders">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          SMTP Senders
+        </a>
+        <a href="#" class="nav-item" data-tab="templates">
+          <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Email Templates
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <span class="status-indicator online"></span>
+        <span class="status-label">Worker Engine Online</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top header bar -->
+      <header class="top-header">
+        <div class="header-title-area">
+          <h1 id="page-title">Dashboard Overview</h1>
+          <p id="page-subtitle">Real-time statistics and active bulk mail operations.</p>
+        </div>
+        <div class="user-profile" style="display: flex; align-items: center; gap: 0.75rem; position: relative;">
+          <span style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;" id="user-display-name">Guest</span>
+          <div class="avatar" id="avatar-circle" onclick="toggleProfileDropdown()" style="cursor: pointer;">AS</div>
+          
+          <!-- Profile Dropdown Menu -->
+          <div id="profile-dropdown" class="profile-dropdown">
+            <div class="profile-dropdown-header">
+              <div class="profile-dropdown-avatar" id="dropdown-avatar">AS</div>
+              <div class="profile-dropdown-info">
+                <span class="profile-dropdown-name" id="dropdown-user-name">Guest</span>
+                <span class="profile-dropdown-email" id="dropdown-user-email">guest@example.com</span>
+              </div>
+            </div>
+            
+            <div class="profile-dropdown-plan">
+              <div class="plan-badge-row">
+                <span class="plan-badge" id="dropdown-plan-badge">FREE</span>
+                <span class="plan-label" id="dropdown-plan-label">Free Plan</span>
+              </div>
+              <button class="btn-upgrade-plan" id="btn-upgrade-plan" onclick="openUpgradePlanModal()">⚡ Upgrade Plan</button>
+            </div>
+
+            <div class="profile-dropdown-divider"></div>
+            
+            <div class="profile-dropdown-menu">
+              <button class="profile-menu-item" onclick="openEditProfileModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>Edit Profile</span>
+              </button>
+              <button class="profile-menu-item" onclick="openChangePasswordModal()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Change Password</span>
+              </button>
+              <button class="profile-menu-item" onclick="openNotificationSettings()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span>Notifications</span>
+              </button>
+              <button class="profile-menu-item" onclick="openAccountActivity()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Account Activity</span>
+              </button>
+            </div>
+
+            <div class="profile-dropdown-divider"></div>
+
+            <button class="profile-menu-item logout-item" id="btn-logout">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Views -->
+      <div class="view-container">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="tab-dashboard" class="tab-view active">
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper blue">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4Z"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Total Sent Emails</span>
+                <h3 class="stat-value" id="stats-total-sent">0</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper green">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Active SMTP Senders</span>
+                <h3 class="stat-value" id="stats-active-senders">0</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper purple">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Active Campaigns</span>
+                <h3 class="stat-value" id="stats-active-campaigns">0</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper red">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Failed Deliveries</span>
+                <h3 class="stat-value" id="stats-failed-sends">0</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper yellow" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; border-color: rgba(245, 158, 11, 0.2);">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Replies Received</span>
+                <h3 class="stat-value" id="stats-total-replied">0</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action and Live Logs Panel -->
+          <div class="dashboard-panels">
+            <!-- Left Side: Live Campaign Monitoring Suite -->
+            <div class="panel-card glass-panel flex-grow" style="display: flex; flex-direction: column;">
+              <div class="panel-header" style="margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                  <h3 style="font-size: 1.25rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 0.5rem; letter-spacing: -0.01em;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    Live Campaign Monitoring Suite
+                  </h3>
+                  <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.15rem; line-height: 1.35;">Select any campaign to view live progress, detailed stats, and real-time delivery logs.</p>
+                </div>
+                <span class="badge badge-active" style="font-size: 0.7rem; background: rgba(139, 92, 246, 0.15); color: var(--primary); border: 1px solid rgba(139, 92, 246, 0.25);">LIVE MONITOR</span>
+              </div>
+
+              <!-- Clickable Campaigns Selection Tabs Bar -->
+              <div class="campaign-tabs-bar" id="monitor-campaign-tabs" style="display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 0.75rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); scrollbar-width: thin;">
+                <p class="empty-selection-msg" style="margin: 0; font-size: 0.85rem; color: var(--text-muted); font-style: italic;">No active or completed campaigns found.</p>
+              </div>
+
+              <!-- Selected Campaign Monitor Workspace -->
+              <div id="monitor-workspace" class="hidden" style="display: flex; flex-direction: column; gap: 1.25rem;">
+                
+                <!-- Live Stats and Progress Row -->
+                <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.5rem; align-items: center; background: rgba(255,255,255,0.01); padding: 1rem 1.25rem; border-radius: 16px; border: 1px solid var(--border-color);">
+                  <!-- Progress Bar -->
+                  <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-secondary); font-weight: 600; margin-bottom: 0.4rem;">
+                      <span id="monitor-progress-text">Sending Progress: 0%</span>
+                      <span id="monitor-progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-bg" style="height: 8px;">
+                      <div id="monitor-progress-bar" class="progress-bar-fill" style="width: 0%;"></div>
+                    </div>
+                  </div>
+
+                  <!-- Quick Stats -->
+                  <div style="display: flex; gap: 0.5rem; justify-content: space-around;">
+                    <div style="text-align: center; flex: 1;">
+                      <span style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Pending</span>
+                      <h4 id="monitor-stat-pending" style="font-size: 1.1rem; font-weight: 800; color: var(--warning); margin-top: 0.1rem;">0</h4>
+                    </div>
+                    <div style="text-align: center; flex: 1; border-left: 1px solid rgba(255,255,255,0.05); border-right: 1px solid rgba(255,255,255,0.05);">
+                      <span style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Sent</span>
+                      <h4 id="monitor-stat-sent" style="font-size: 1.1rem; font-weight: 800; color: var(--success); margin-top: 0.1rem;">0</h4>
+                    </div>
+                    <div style="text-align: center; flex: 1; border-right: 1px solid rgba(255,255,255,0.05);">
+                      <span style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Failed</span>
+                      <h4 id="monitor-stat-failed" style="font-size: 1.1rem; font-weight: 800; color: var(--danger); margin-top: 0.1rem;">0</h4>
+                    </div>
+                    <div style="text-align: center; flex: 1;">
+                      <span style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Replies</span>
+                      <h4 id="monitor-stat-replied" style="font-size: 1.1rem; font-weight: 800; color: #f59e0b; margin-top: 0.1rem;">0</h4>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Logs Ticker Box for selected campaign -->
+                <div class="logs-container" id="monitor-logs" style="height: 250px;">
+                  <div class="empty-log-state">Waiting for selected campaign activity logs...</div>
+                </div>
+
+              </div>
+
+              <!-- Default Fallback state if no campaign exists -->
+              <div id="monitor-empty-state" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 320px; text-align: center; gap: 1rem; border: 1px dashed var(--border-color); border-radius: 16px; background: rgba(5,5,8,0.2); padding: 2rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <div style="max-width: 320px;">
+                  <h4 style="color: #fff; font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem;">No Active Campaigns</h4>
+                  <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4;">Create a direct campaign using domain/sheets list, or activate Autopilot, to view live monitor data.</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Side: Quick Setup -->
+            <div class="panel-card glass-panel quick-links-card">
+              <div class="panel-header">
+                <h3>Getting Started</h3>
+              </div>
+              <div class="quick-steps">
+                <div class="step-item">
+                  <div class="step-number">1</div>
+                  <div class="step-text">
+                    <h4>Add SMTP Account</h4>
+                    <p>Setup one or more sender emails in the <strong>SMTP Senders</strong> tab.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-number">2</div>
+                  <div class="step-text">
+                    <h4>Create Template</h4>
+                    <p>Design your outreach emails inside the <strong>Email Templates</strong> tab.</p>
+                  </div>
+                </div>
+                <div class="step-item">
+                  <div class="step-number">3</div>
+                  <div class="step-text">
+                    <h4>Launch Campaign</h4>
+                    <p>Configure rotation rules and set timer delays inside <strong>Campaigns</strong> tab.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CAMPAIGNS VIEW -->
+        <section id="tab-campaigns" class="tab-view">
+          <div class="section-actions">
+            <h2>Outreach Campaigns</h2>
+            <button class="btn btn-primary" id="btn-show-campaign-wizard">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Create Campaign
+            </button>
+          </div>
+
+          <!-- Campaign Creation Wizard (Hidden by default) -->
+          <div class="panel-card glass-panel form-card hidden" id="campaign-wizard-panel">
+            <div class="panel-header">
+              <h3>Create New Campaign</h3>
+              <button class="btn btn-secondary btn-sm" id="btn-close-campaign-wizard">Cancel</button>
+            </div>
+            
+            <form id="campaign-form" class="grid-form">
+              <!-- Name & Delays -->
+              <div class="form-group span-2">
+                <label for="campaign-name">Campaign Name</label>
+                <input type="text" id="campaign-name" placeholder="e.g. Summer Sales Outreach" required>
+              </div>
+
+              <div class="form-group">
+                <label for="delay-min">Min Delay (seconds)</label>
+                <input type="number" id="delay-min" value="15" min="1" required>
+              </div>
+
+              <div class="form-group">
+                <label for="delay-max">Max Delay (seconds)</label>
+                <input type="number" id="delay-max" value="45" min="2" required>
+              </div>
+
+              <!-- Select Senders (Checkboxes) -->
+              <div class="form-group span-2">
+                <label>Select Senders to Rotate</label>
+                <div class="checkbox-scroller" id="wizard-senders-list">
+                  <p class="empty-selection-msg">No SMTP Senders available. Please add senders first.</p>
+                </div>
+              </div>
+
+              <!-- Limit per Sender -->
+              <div class="form-group span-2">
+                <label for="campaign-sender-limit">Max Emails per Selected Sender in this Campaign</label>
+                <input type="number" id="campaign-sender-limit" value="200" min="1" required>
+              </div>
+
+              <!-- Select Templates (Checkboxes) -->
+              <div class="form-group span-2">
+                <label>Select Templates to Rotate (Sequential Loop)</label>
+                <div class="checkbox-scroller" id="wizard-templates-list">
+                  <p class="empty-selection-msg">No templates available. Please create templates first.</p>
+                </div>
+              </div>
+
+              <!-- Recipients Input Selection -->
+              <div class="form-group span-2">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+                  <label style="margin: 0;">Recipients Import Method</label>
+                  <span class="badge" style="font-size: 0.75rem; font-weight: 700; background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05)); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.25); text-transform: none; display: flex; align-items: center; gap: 0.25rem; box-shadow: 0 0 10px rgba(16, 185, 129, 0.1);">
+                    ⚡ Auto Email Finder & MX Verifier Active
+                  </span>
+                </div>
+                <div class="flex-row" style="gap: 1.5rem; margin-top: 0.25rem; margin-bottom: 0.75rem;">
+                  <label class="checkbox-item" style="font-weight: 500;">
+                    <input type="radio" name="recipient-import-type" value="manual" checked>
+                    <span>Paste Raw List (Emails or Domains)</span>
+                  </label>
+                  <label class="checkbox-item" style="font-weight: 500;">
+                    <input type="radio" name="recipient-import-type" value="gsheet">
+                    <span>Google Sheets Link</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Recipients Manual Textarea -->
+              <div class="form-group span-2" id="manual-recipients-container">
+                <label for="recipients-list">Recipients Addresses (Email Addresses or Domain Names)</label>
+                <textarea id="recipients-list" rows="6" placeholder="target@email.com&#10;domain1.com&#10;domain2.com" style="font-family: monospace;"></textarea>
+                <span class="input-tip">Tip: You can paste direct emails OR raw domain names! If you enter domain names, AeroSend will automatically visit their websites, scrape their best contact email, verify their mail servers, and send the campaigns.</span>
+              </div>
+
+              <!-- Google Sheets Input -->
+              <div class="form-group span-2 hidden" id="gsheet-recipients-container">
+                <label for="gsheet-url">Google Sheet Shared Link</label>
+                <div class="flex-row" style="gap: 0.75rem;">
+                  <input type="text" id="gsheet-url" placeholder="https://docs.google.com/spreadsheets/d/...">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-fetch-gsheet" style="padding: 0.85rem 1.5rem; height: 100%;">Fetch Sheet Data</button>
+                </div>
+                <span class="input-tip">Instructions: Open Google Sheet -> Click **Share** -> Change general access to **"Anyone with link can view"** -> Paste link above! You can use any column headers (e.g. <code>{{domain}}</code>) as template placeholders.</span>
+                
+                <!-- Google Sheet Import Status Widget -->
+                <div class="sheet-status-panel hidden" id="sheet-status-panel" style="margin-top: 1rem; padding: 1rem; background: rgba(255,255,255,0.03); border: 1px dashed var(--border-color); border-radius: 12px;">
+                  <h4 style="font-size: 0.95rem; color: var(--success); display: flex; align-items: center; gap: 0.5rem;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Sheet Connected Successfully!
+                  </h4>
+                  <p style="font-size: 0.85rem; margin-top: 0.5rem; color: var(--text-secondary);" id="sheet-status-text">Detected 0 rows and columns: ...</p>
+                </div>
+              </div>
+
+              <!-- Scheduling & CRM Integration -->
+              <div class="form-group">
+                <label for="schedule-time">One-time Start Date & Time</label>
+                <input type="datetime-local" id="schedule-time">
+              </div>
+
+              <div class="form-group">
+                <label for="campaign-scheduled-time">Or Daily Recurring Send Time</label>
+                <input type="time" id="campaign-scheduled-time">
+              </div>
+
+              <div class="form-group span-2 flex-row" style="align-items: center; gap: 0.75rem; margin-top: 0.5rem; background: rgba(255,255,255,0.02); padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid var(--border-color);">
+                <input type="checkbox" id="campaign-auto-deals" checked style="width: 18px; height: 18px; cursor: pointer;">
+                <label for="campaign-auto-deals" style="margin: 0; font-weight: 500; cursor: pointer;">Enable CRM Auto-Deals Integration (Instantly registers replies as interested leads & sends auto-replies)</label>
+              </div>
+
+              <div class="form-actions span-2">
+                <button type="submit" class="btn btn-primary" id="btn-submit-campaign">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                  Launch Campaign
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Campaigns Grid List -->
+          <div class="campaigns-list-container" id="campaigns-grid">
+            <!-- Dynamically Populated -->
+            <p class="empty-grid-msg">No campaigns created yet. Click "Create Campaign" to start.</p>
+          </div>
+        </section>
+
+        <!-- 3. Senders VIEW -->
+        <section id="tab-senders" class="tab-view">
+          <div class="section-actions">
+            <h2>SMTP Senders</h2>
+            <button class="btn btn-primary" id="btn-show-sender-form">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add SMTP Account
+            </button>
+          </div>
+
+          <!-- SMTP Setup Form (Hidden by default) -->
+          <div class="panel-card glass-panel form-card hidden" id="sender-form-panel">
+            <div class="panel-header">
+              <h3>Configure SMTP Account</h3>
+              <button class="btn btn-secondary btn-sm" id="btn-close-sender-form">Cancel</button>
+            </div>
+            
+            <form id="sender-form" class="grid-form">
+              <div class="form-group">
+                <label for="sender-name">Display Sender Name</label>
+                <input type="text" id="sender-name" placeholder="e.g. Sales Team" required>
+              </div>
+
+              <div class="form-group">
+                <label for="sender-email">Sender Email Address</label>
+                <input type="email" id="sender-email" placeholder="e.g. sales@yourdomain.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="smtp-host">SMTP Outgoing Host</label>
+                <input type="text" id="smtp-host" placeholder="e.g. smtp.gmail.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="smtp-port">SMTP Port</label>
+                <input type="number" id="smtp-port" placeholder="e.g. 465 or 587" required>
+              </div>
+
+              <div class="form-group">
+                <label for="smtp-user">SMTP Username / Email</label>
+                <input type="text" id="smtp-user" placeholder="e.g. user@gmail.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="smtp-pass">SMTP Password / App Password</label>
+                <input type="password" id="smtp-pass" placeholder="Password" required>
+              </div>
+
+              <div class="form-group flex-row">
+                <input type="checkbox" id="smtp-secure" checked>
+                <label for="smtp-secure">Use SSL/TLS Secure Port (Standard for 465)</label>
+              </div>
+
+              <div class="form-group">
+                <label for="sender-limit">Default Campaign Limit</label>
+                <input type="number" id="sender-limit" value="200" required>
+              </div>
+
+              <div class="form-group">
+                <label for="sender-daily-limit">Daily Sending Limit (Max 200)</label>
+                <input type="number" id="sender-daily-limit" value="200" min="1" max="200" required>
+              </div>
+
+              <div class="form-actions span-2">
+                <button type="button" class="btn btn-secondary" id="btn-test-smtp">
+                  <span class="test-spinner hidden"></span>
+                  Test SMTP Connection
+                </button>
+                <button type="submit" class="btn btn-primary">Save Sender Account</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Senders Cards List -->
+          <div class="senders-grid" id="senders-list">
+            <!-- Dynamically Populated -->
+            <p class="empty-grid-msg">No SMTP Senders configured yet. Setup a sender to start.</p>
+          </div>
+        </section>
+
+        <!-- 4. TEMPLATES VIEW -->
+        <section id="tab-templates" class="tab-view">
+          <div class="section-actions">
+            <h2>Email Templates</h2>
+            <button class="btn btn-primary" id="btn-show-template-form">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              New Template
+            </button>
+          </div>
+
+          <!-- Template Form (Hidden by default) -->
+          <div class="panel-card glass-panel form-card hidden" id="template-form-panel" style="max-width: 1200px; width: 100%;">
+            <div class="panel-header">
+              <h3 id="template-form-title">Create Email Template</h3>
+              <button class="btn btn-secondary btn-sm" id="btn-close-template-form">Cancel</button>
+            </div>
+            
+            <div class="template-workspace-container" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: start;">
+              <!-- Left side: Form -->
+              <form id="template-form" class="grid-form" style="margin: 0; padding: 0; border: none; background: none; box-shadow: none;">
+                <input type="hidden" id="template-id">
+                
+                <div class="form-group span-2" style="margin-bottom: 1.25rem;">
+                  <label for="template-name">Template Identifier Name</label>
+                  <input type="text" id="template-name" placeholder="e.g. Sales Intro - Option A" required>
+                </div>
+
+                <div class="form-group span-2" style="margin-bottom: 1.25rem;">
+                  <label for="template-subject">Email Subject Line</label>
+                  <input type="text" id="template-subject" placeholder="e.g. Hello from AeroSend! Quick question regarding {{email}}" required>
+                </div>
+
+                <div class="form-group span-2" style="margin-bottom: 1.25rem;">
+                  <label for="template-body">Email Body (HTML Supported)</label>
+                  <textarea id="template-body" rows="12" placeholder="<h3>Hi there!</h3><p>We wanted to reach out regarding...</p>" required></textarea>
+                  <span class="input-tip">Placeholder tags: <code>{{email}}</code> is supported and will be dynamically customized per recipient email automatically.</span>
+                </div>
+
+                <div class="form-actions span-2">
+                  <button type="submit" class="btn btn-primary">Save Email Template</button>
+                </div>
+              </form>
+
+              <!-- Right side: Spam & Deliverability Audit Sidebar -->
+              <div class="spam-analyzer-sidebar glass-panel" style="padding: 1.5rem; border: 1px solid rgba(255,255,255,0.05); background: rgba(5,5,8,0.3); border-radius: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+                  <h4 style="margin: 0; font-size: 1rem; color: #fff; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Spam Score Analyzer
+                  </h4>
+                  <span class="badge" id="spam-risk-badge" style="font-weight: 700;">PENDING</span>
+                </div>
+
+                <!-- Circular / Linear Gauge -->
+                <div style="display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem;">
+                  <div class="spam-gauge-wrapper" style="position: relative; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.2); border-radius: 50%; border: 3px solid var(--border-color); box-shadow: 0 0 15px rgba(255,255,255,0.02);">
+                    <div id="spam-gauge-value" style="font-size: 1.3rem; font-weight: 800; color: var(--text-secondary);">0%</div>
+                  </div>
+                  <div>
+                    <h5 style="margin: 0 0 0.25rem 0; font-size: 0.95rem; color: #fff;" id="spam-gauge-title">Enter Content</h5>
+                    <p style="margin: 0; font-size: 0.75rem; color: var(--text-secondary);" id="spam-gauge-desc">Subject & body analyzed in real-time.</p>
+                  </div>
+                </div>
+
+                <!-- Spam Trigger Words List -->
+                <div style="margin-bottom: 1.5rem;">
+                  <h5 style="margin: 0 0 0.5rem 0; font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">Spammy Words Flagged</h5>
+                  <div id="spam-flagged-list" style="display: flex; flex-wrap: wrap; gap: 0.5rem; min-height: 40px; padding: 0.75rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 12px; font-size: 0.8rem; color: var(--text-secondary);">
+                    <span style="font-style: italic; color: var(--text-muted);">None detected yet.</span>
+                  </div>
+                </div>
+
+                <!-- Best Practice Guidelines checklist -->
+                <div>
+                  <h5 style="margin: 0 0 0.75rem 0; font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">Deliverability Checklist</h5>
+                  <ul class="deliverability-check-list" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.85rem; color: var(--text-secondary);">
+                    <li id="check-spam-words" style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                      <span class="bullet" style="color: var(--warning); margin-right: 0.25rem;">⚠</span>
+                      <span>Keep spam triggers below 3 matches</span>
+                    </li>
+                    <li id="check-subject-length" style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                      <span class="bullet" style="color: var(--warning); margin-right: 0.25rem;">⚠</span>
+                      <span>Subject line under 60 characters</span>
+                    </li>
+                    <li id="check-personalization" style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                      <span class="bullet" style="color: var(--warning); margin-right: 0.25rem;">⚠</span>
+                      <span>Include personalization (e.g. <code>{{email}}</code>)</span>
+                    </li>
+                    <li id="check-body-length" style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                      <span class="bullet" style="color: var(--warning); margin-right: 0.25rem;">⚠</span>
+                      <span>Body content length above 100 characters</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Templates Grid -->
+          <div class="templates-grid" id="templates-list">
+            <!-- Dynamically Populated -->
+            <p class="empty-grid-msg">No templates created yet. Setup a template to start.</p>
+          </div>
+        </section>
+
+        <!-- 5. EMAIL FINDER VIEW -->
+        <section id="tab-finder" class="tab-view">
+          <div class="section-actions" style="margin-bottom: 1.5rem;">
+            <h2>B2B Domain Email Finder</h2>
+          </div>
+
+          <!-- Premium Sub-Tab Navigation Header -->
+          <div class="finder-sub-nav" style="display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
+            <button type="button" class="sub-nav-btn active" data-sub="single" style="background: none; border: none; color: #fff; font-size: 1rem; font-weight: 600; padding: 0.5rem 1rem; cursor: pointer; position: relative; transition: var(--transition-fast);">
+              Single Search
+            </button>
+            <button type="button" class="sub-nav-btn" data-sub="bulk" style="background: none; border: none; color: var(--text-secondary); font-size: 1rem; font-weight: 600; padding: 0.5rem 1rem; cursor: pointer; position: relative; transition: var(--transition-fast);">
+              Bulk List Search
+            </button>
+            <button type="button" class="sub-nav-btn" data-sub="gsheet" style="background: none; border: none; color: var(--text-secondary); font-size: 1rem; font-weight: 600; padding: 0.5rem 1rem; cursor: pointer; position: relative; transition: var(--transition-fast);">
+              Google Sheets Scraper
+            </button>
+          </div>
+          
+          <!-- Sub-Tab 1: Single Domain Search -->
+          <div class="panel-card glass-panel finder-sub-panel" id="finder-sub-single" style="padding: 2.5rem;">
+            <div class="panel-header" style="margin-bottom: 1.5rem;">
+              <h3>Single Domain Email Finder</h3>
+              <span class="badge" style="font-size: 0.75rem; font-weight: 700; background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(139, 92, 246, 0.05)); color: var(--primary); border: 1px solid rgba(139, 92, 246, 0.25);">
+                Autonomous Web Scraper Engine
+              </span>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+                Enter any company website domain name below. AeroSend's background crawler will instantly visit their homepage, search for deep contact links, extract the best active business email address, and run MX mail server record checks automatically!
+              </p>
+              <div style="display: flex; gap: 0.75rem;">
+                <input type="text" id="quick-finder-domain" placeholder="e.g. uplyncio.com" style="flex-grow: 1; padding: 0.9rem 1.2rem;">
+                <button type="button" class="btn btn-primary" id="btn-quick-find" style="padding: 0 2rem; min-width: 180px;">
+                  Find & Verify Email
+                </button>
+              </div>
+              
+              <!-- Scrape Results Visualizer -->
+              <div class="finder-result-panel hidden" id="quick-finder-result" style="margin-top: 0.5rem; padding: 1.5rem; background: rgba(5,5,8,0.5); border: 1px dashed var(--border-color); border-radius: 16px; animation: fadeIn 0.3s ease-out;">
+                <!-- Filled dynamically by JavaScript -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-Tab 2: Bulk Domain Scraper -->
+          <div class="panel-card glass-panel finder-sub-panel hidden" id="finder-sub-bulk" style="padding: 2.5rem;">
+            <div class="panel-header" style="margin-bottom: 1.5rem;">
+              <h3>Bulk List Domain Email Finder</h3>
+              <span class="badge" style="font-size: 0.75rem; font-weight: 700; background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05)); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.25);">
+                Multi-threaded Sequential Crawler
+              </span>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+                Paste multiple domain names below (one per line or separated by commas). AeroSend will crawl them sequentially in the background, extract contact emails, verify DNS MX servers, and let you download the verified B2B leads list as a CSV sheet.
+              </p>
+              
+              <div class="form-group">
+                <label for="bulk-finder-domains">Domains List</label>
+                <textarea id="bulk-finder-domains" rows="6" placeholder="uplyncio.com&#10;cosmosid.com&#10;miraclecord.com" style="font-family: monospace;"></textarea>
+              </div>
+
+              <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+                <button type="button" class="btn btn-secondary" id="btn-bulk-stop" style="display: none;">Stop Scrape</button>
+                <button type="button" class="btn btn-primary" id="btn-bulk-find" style="min-width: 180px;">
+                  Start Bulk Crawl
+                </button>
+              </div>
+
+              <!-- Bulk Progress UI -->
+              <div id="bulk-progress-panel" class="hidden" style="margin-top: 1rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; margin-bottom: 0.5rem;">
+                  <span id="bulk-progress-text">Processing: 0 / 0 domains (0%)</span>
+                  <span id="bulk-progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-bg" style="height: 8px;">
+                  <div id="bulk-progress-bar" class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+
+                <!-- Stats widgets -->
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                  <div class="mini-stat" style="flex: 1; padding: 0.5rem;">
+                    <span class="lbl" style="font-size: 0.65rem;">Total</span>
+                    <span class="val" id="bulk-stat-total" style="font-size: 1.15rem; font-weight: 700; color: #fff;">0</span>
+                  </div>
+                  <div class="mini-stat" style="flex: 1; padding: 0.5rem;">
+                    <span class="lbl" style="font-size: 0.65rem; color: var(--success);">Found</span>
+                    <span class="val text-green" id="bulk-stat-found" style="font-size: 1.15rem; font-weight: 700;">0</span>
+                  </div>
+                  <div class="mini-stat" style="flex: 1; padding: 0.5rem;">
+                    <span class="lbl" style="font-size: 0.65rem; color: var(--danger);">Failed</span>
+                    <span class="val text-red" id="bulk-stat-failed" style="font-size: 1.15rem; font-weight: 700;">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real-Time Scrape Table -->
+              <div id="bulk-results-panel" class="hidden" style="margin-top: 1rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                  <h4 style="font-size: 1rem; font-weight: 700; color: #fff;">Live Scraped Leads</h4>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-bulk-download-csv" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download CSV
+                  </button>
+                </div>
+                <div style="max-height: 300px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 12px; background: rgba(5,5,8,0.4);">
+                  <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem;">
+                    <thead>
+                      <tr style="background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border-color);">
+                        <th style="padding: 0.75rem 1rem; color: var(--text-secondary); font-weight: 600; width: 35%;">Domain</th>
+                        <th style="padding: 0.75rem 1rem; color: var(--text-secondary); font-weight: 600; width: 45%;">Scraped Email</th>
+                        <th style="padding: 0.75rem 1rem; color: var(--text-secondary); font-weight: 600; width: 20%; text-align: center;">MX Valid</th>
+                      </tr>
+                    </thead>
+                    <tbody id="bulk-results-tbody">
+                      <!-- Filled by Javascript in real-time -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-Tab 3: Google Sheets Scraper -->
+          <div class="panel-card glass-panel finder-sub-panel hidden" id="finder-sub-gsheet" style="padding: 2.5rem;">
+            <div class="panel-header" style="margin-bottom: 1.5rem;">
+              <h3>Google Sheets Email Finder</h3>
+              <span class="badge" style="font-size: 0.75rem; font-weight: 700; background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05)); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.25);">
+                Cloud Sheet Crawler Engine
+              </span>
+            </div>
+            
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+                Paste a shared Google Sheets link containing your clients' website domains. AeroSend will load the sheet, automatically scan for your domains/website columns, crawl every website in sequence, verify their mail servers, and let you download the compiled leads database.
+              </p>
+              
+              <div class="form-group">
+                <label for="gsheet-finder-url">Google Sheet Shared Link</label>
+                <div class="flex-row" style="gap: 0.75rem;">
+                  <input type="text" id="gsheet-finder-url" placeholder="https://docs.google.com/spreadsheets/d/...">
+                  <button type="button" class="btn btn-primary" id="btn-gsheet-finder-fetch" style="min-width: 180px;">
+                    Connect & Crawl
+                  </button>
+                </div>
+                <span class="input-tip">Share instructions: Click **Share** -> Change general access to **"Anyone with link can view"** -> Copy link here!</span>
+              </div>
+
+              <!-- Sheet Connected Status Widget -->
+              <div class="sheet-status-panel hidden" id="gsheet-finder-status" style="padding: 1rem; background: rgba(255,255,255,0.02); border: 1px dashed var(--border-color); border-radius: 12px;">
+                <!-- Filled dynamically by JavaScript -->
+              </div>
+
+              <!-- Sheets Progress UI -->
+              <div id="gsheet-finder-progress-panel" class="hidden" style="margin-top: 1rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; margin-bottom: 0.5rem;">
+                  <span id="gsheet-finder-progress-text">Processing: 0 / 0 rows (0%)</span>
+                  <span id="gsheet-finder-progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-bg" style="height: 8px;">
+                  <div id="gsheet-finder-progress-bar" class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+
+                <!-- Stats widgets -->
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                  <div class="mini-stat" style="flex: 1; padding: 0.5rem;">
+                    <span class="lbl" style="font-size: 0.65rem;">Total Rows</span>
+                    <span class="val" id="gsheet-finder-stat-total" style="font-size: 1.15rem; font-weight: 700; color: #fff;">0</span>
+                  </div>
+                  <div class="mini-stat" style="flex: 1; padding: 0.5rem;">
+                    <span class="lbl" style="font-size: 0.65rem; color: var(--success);">Found</span>
+                    <span class="val text-green" id="gsheet-finder-stat-found" style="font-size: 1.15rem; font-weight: 700;">0</span>
+                  </div>
+                  <div class="mini-stat" style="flex: 1; padding: 0.5rem;">
+                    <span class="lbl" style="font-size: 0.65rem; color: var(--danger);">Failed</span>
+                    <span class="val text-red" id="gsheet-finder-stat-failed" style="font-size: 1.15rem; font-weight: 700;">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real-Time Scrape Table -->
+              <div id="gsheet-finder-results-panel" class="hidden" style="margin-top: 1rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                  <h4 style="font-size: 1rem; font-weight: 700; color: #fff;">Live Scraped Leads</h4>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-gsheet-finder-download-csv" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download CSV
+                  </button>
+                </div>
+                <div style="max-height: 300px; overflow-y: auto; border: 1px solid var(--border-color); border-radius: 12px; background: rgba(5,5,8,0.4);">
+                  <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem;">
+                    <thead>
+                      <tr style="background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border-color);">
+                        <th style="padding: 0.75rem 1rem; color: var(--text-secondary); font-weight: 600; width: 35%;">Domain</th>
+                        <th style="padding: 0.75rem 1rem; color: var(--text-secondary); font-weight: 600; width: 45%;">Scraped Email</th>
+                        <th style="padding: 0.75rem 1rem; color: var(--text-secondary); font-weight: 600; width: 20%; text-align: center;">MX Valid</th>
+                      </tr>
+                    </thead>
+                    <tbody id="gsheet-finder-results-tbody">
+                      <!-- Filled by Javascript in real-time -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. AUTOPILOT VIEW -->
+        <section id="tab-autopilot" class="tab-view">
+          <!-- Autopilot Header & Toggle Switch -->
+          <div class="panel-card glass-panel" style="padding: 1.5rem 2rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(139, 92, 246, 0.15); box-shadow: 0 8px 32px rgba(139, 92, 246, 0.05);">
+            <div>
+              <h2 style="margin: 0; font-size: 1.4rem; display: flex; align-items: center; gap: 0.5rem; color: #fff;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Autopilot Outreach Pipeline
+              </h2>
+              <p style="margin: 0.25rem 0 0 0; font-size: 0.85rem; color: var(--text-secondary);">Autonomous domain scraping queue and sequential daily drip sending.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span id="autopilot-switch-label" style="font-size: 0.9rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;">AUTOPILOT INACTIVE</span>
+              <label class="switch">
+                <input type="checkbox" id="autopilot-toggle">
+                <span class="slider round"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Autopilot Stats Dashboard Grid -->
+          <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+            <div class="stat-card" style="padding: 1rem 1.25rem;">
+              <div class="stat-icon-wrapper blue" style="width: 38px; height: 38px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label" style="font-size: 0.7rem;">Scraper Queue</span>
+                <h3 class="stat-value" id="auto-queue-pending" style="font-size: 1.3rem;">0</h3>
+              </div>
+            </div>
+            <div class="stat-card" style="padding: 1rem 1.25rem;">
+              <div class="stat-icon-wrapper green" style="width: 38px; height: 38px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label" style="font-size: 0.7rem;">Verified Leads Pool</span>
+                <h3 class="stat-value" id="auto-pool-total" style="font-size: 1.3rem;">0</h3>
+              </div>
+            </div>
+            <div class="stat-card" style="padding: 1rem 1.25rem;">
+              <div class="stat-icon-wrapper purple" style="width: 38px; height: 38px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label" style="font-size: 0.7rem;">Unassigned Pool</span>
+                <h3 class="stat-value" id="auto-pool-unassigned" style="font-size: 1.3rem;">0</h3>
+              </div>
+            </div>
+            <div class="stat-card" style="padding: 1rem 1.25rem;">
+              <div class="stat-icon-wrapper red" style="width: 38px; height: 38px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label" style="font-size: 0.7rem;">Scraper Failed</span>
+                <h3 class="stat-value" id="auto-queue-failed" style="font-size: 1.3rem;">0</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Double Column Panels -->
+          <div class="dashboard-panels" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.5rem; align-items: start;">
+            <!-- Left Column: Settings and Feed -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+              
+              <!-- Feed Panel -->
+              <div class="panel-card glass-panel" style="padding: 1.75rem;">
+                <div class="panel-header" style="margin-bottom: 1rem;">
+                  <h3>Feed Autopilot Domain Scraper</h3>
+                  <span class="badge" style="font-size: 0.75rem; background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.15);">
+                    Supports Sheets & Paste
+                  </span>
+                </div>
+                <div class="flex-row" style="gap: 1.5rem; margin-bottom: 1rem;">
+                  <label class="checkbox-item" style="font-weight: 500;">
+                    <input type="radio" name="auto-feed-type" value="manual" checked>
+                    <span>Paste Bulk Domains</span>
+                  </label>
+                  <label class="checkbox-item" style="font-weight: 500;">
+                    <input type="radio" name="auto-feed-type" value="gsheet">
+                    <span>Google Sheets Shared Link</span>
+                  </label>
+                </div>
+
+                <!-- Textarea -->
+                <div class="form-group" id="auto-feed-manual-container">
+                  <textarea id="auto-feed-domains" rows="5" placeholder="sitename.com&#10;domain2.org&#10;company.co.uk" style="font-family: monospace; font-size: 0.85rem;"></textarea>
+                </div>
+
+                <!-- GSheet input -->
+                <div class="form-group hidden" id="auto-feed-gsheet-container">
+                  <input type="text" id="auto-feed-gsheet-url" placeholder="https://docs.google.com/spreadsheets/d/...">
+                  <span class="input-tip" style="margin-top: 0.25rem;">Sheet access MUST be set to **"Anyone with link can view"** before importing.</span>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+                  <button type="button" class="btn btn-primary" id="btn-auto-feed-submit" style="padding: 0.75rem 2rem;">
+                    Submit Domains to Scraper
+                  </button>
+                </div>
+              </div>
+
+              <!-- Settings Panel -->
+              <div class="panel-card glass-panel" style="padding: 1.75rem;">
+                <div class="panel-header" style="margin-bottom: 1.5rem;">
+                  <h3>Pipeline Automation Settings</h3>
+                </div>
+                <form id="autopilot-settings-form" class="grid-form" style="gap: 1.25rem;">
+                  <div class="form-group">
+                    <label for="auto-start-time">Daily Start Time</label>
+                    <input type="time" id="auto-start-time" value="01:00" required>
+                    <span class="input-tip">Outreach sequence begins at this time daily.</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="auto-concurrent-senders">Max Concurrent Senders</label>
+                    <input type="number" id="auto-concurrent-senders" value="1" min="1" max="10" required>
+                    <span class="input-tip">Max campaigns running in parallel (1 = sequential).</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="auto-batch-size">Campaign Batch Size</label>
+                    <input type="number" id="auto-batch-size" value="200" min="1" max="1000" required>
+                    <span class="input-tip">Creates campaigns of this size.</span>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="auto-delay-min">Min Delay (seconds)</label>
+                    <input type="number" id="auto-delay-min" value="15" min="1" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="auto-delay-max">Max Delay (seconds)</label>
+                    <input type="number" id="auto-delay-max" value="25" min="2" required>
+                  </div>
+
+                  <div class="form-group span-2">
+                    <label for="auto-break-minutes">Cooldown Break between campaigns (minutes)</label>
+                    <input type="number" id="auto-break-minutes" value="15" min="1" required>
+                    <span class="input-tip">Sequence sleeps for this length before launching the next SMTP sender's campaign.</span>
+                  </div>
+
+                  <div class="form-group span-2">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                      <label style="margin-bottom: 0;">Default Templates to Rotate (Round-Robin Sequenced)</label>
+                      <div style="display: flex; gap: 0.75rem; font-size: 0.7rem; font-weight: 600;">
+                        <span id="btn-auto-templates-select-all" style="color: var(--primary); cursor: pointer; text-transform: uppercase;">Select All</span>
+                        <span style="color: rgba(255,255,255,0.15);">|</span>
+                        <span id="btn-auto-templates-clear" style="color: var(--text-muted); cursor: pointer; text-transform: uppercase;">Clear All</span>
+                      </div>
+                    </div>
+                    <div class="checkbox-scroller" id="auto-templates-checklist" style="max-height: 140px;">
+                      <p class="empty-selection-msg">No templates available. Please create templates first.</p>
+                    </div>
+                  </div>
+
+                  <div class="form-group span-2" style="margin-bottom: 0.75rem;">
+                    <label for="auto-gsheet-webhook">Google Sheets Apps Script Webhook URL (Optional)</label>
+                    <input type="url" id="auto-gsheet-webhook" placeholder="https://script.google.com/macros/s/.../exec" style="width: 100%; padding: 0.85rem 1rem;">
+                    <span class="input-tip">Live syncs scraped emails and outreach delivery status directly back to your Google Sheet rows in real-time.</span>
+                  </div>
+
+                  <div class="form-group span-2" style="margin-bottom: 0.75rem;">
+                    <label for="auto-warmup-seeds">Custom Warmup Seed Emails (Optional, Comma-Separated)</label>
+                    <textarea id="auto-warmup-seeds" rows="2" placeholder="seed1@gmail.com, seed2@outlook.com, seed3@yahoo.com" style="width: 100%; padding: 0.85rem 1rem;"></textarea>
+                    <span class="input-tip">Custom recipient emails for the Warmup Engine. If left empty, warmup will fallback to Peer-to-Peer rotation only.</span>
+                  </div>
+
+                  <div class="form-group span-2" style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem;">
+                    <input type="checkbox" id="auto-exclude-predicted" style="width: 18px; height: 18px; cursor: pointer; margin: 0;">
+                    <div style="display: flex; flex-direction: column; gap: 0.15rem;">
+                      <label for="auto-exclude-predicted" style="margin-bottom: 0; font-weight: 700; cursor: pointer; color: #fff;">Only Send to Website-Found Leads (Exclude Guess/Predicted)</label>
+                      <span class="input-tip" style="margin-top: 0;">Highly recommended! Excludes generated guesses like info@domain when no email was found on the site. This keeps your bounce rate close to 0%.</span>
+                    </div>
+                  </div>
+
+                  <div class="form-actions span-2" style="display: flex; justify-content: flex-end; margin-top: 0.5rem;">
+                    <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">Save Autopilot Settings</button>
+                  </div>
+                </form>
+              </div>
+
+            </div>
+
+            <!-- Right Column: Queue & Timeline and Reset Panels -->
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+              
+              <!-- Timeline/Active Sequence Panel -->
+              <div class="panel-card glass-panel" style="padding: 1.75rem;">
+                <div class="panel-header" style="margin-bottom: 1.25rem;">
+                  <h3>Active Sequence Timeline</h3>
+                </div>
+                
+                <div class="timeline-box" id="auto-timeline-container" style="display: flex; flex-direction: column; gap: 1.25rem; max-height: 380px; overflow-y: auto; padding-right: 0.25rem;">
+                  <!-- Dynamic Autopilot Campaigns rendered in real-time -->
+                  <div class="empty-log-state" style="padding: 2rem 0;">No autopilot campaigns generated yet. Submit domains to crawl to trigger automatic batch generation.</div>
+                </div>
+              </div>
+
+
+              <!-- Multi-Thread Concurrency Engine Status Panel -->
+              <div class="panel-card glass-panel" style="padding: 1.5rem;">
+                <div class="panel-header" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                  <h3>Concurrency Engine</h3>
+                  <div style="display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--text-muted);">
+                    <span class="thread-pulse-indicator active" style="width: 8px; height: 8px;"></span> Active
+                  </div>
+                </div>
+                
+                <!-- Active Threads Container -->
+                <div id="scraper-threads-container" style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem;">
+                  <!-- Dynamic Thread indicators rendered in real-time -->
+                </div>
+
+                <!-- Sleek Action Bar for Maintenance at the bottom -->
+                <div style="display: flex; gap: 0.5rem; border-top: 1px solid var(--border-color); padding-top: 1rem; justify-content: space-between;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-auto-retry-failed" style="flex: 1; padding: 0.5rem; font-size: 0.75rem; justify-content: center;" title="Retry Failed Scrapes">
+                    Retry Failures
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm delete" id="btn-auto-clear-queue" style="flex: 1; padding: 0.5rem; font-size: 0.75rem; justify-content: center; background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.15);" title="Purge Scraper Queue & Pool">
+                    Purge Queue
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. DEALS BOARD VIEW -->
+        <section id="tab-deals" class="tab-view">
+          <div class="section-actions" style="margin-bottom: 1.5rem;">
+            <h2>CRM Deals Board</h2>
+            <div style="display: flex; gap: 0.75rem;">
+              <span class="badge" style="font-size: 0.8rem; background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2); text-transform: none;">
+                💡 Auto Deals tracking automatically captures positive replies as interested leads.
+              </span>
+            </div>
+          </div>
+
+          <!-- Deals Board Columns Grid -->
+          <div class="deals-board-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; min-height: 550px; align-items: start; margin-top: 1rem;">
+            
+            <!-- Column 1: Interested -->
+            <div class="deals-column" data-status="interested" style="background: rgba(5,5,8,0.3); border: 1px solid var(--border-color); border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; min-height: 480px; max-height: 650px; overflow-y: auto;">
+              <div class="column-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.75rem;">
+                <h4 style="color: #fff; margin: 0; font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                  <span class="dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--primary);"></span>
+                  Interested
+                </h4>
+                <span class="badge count-badge" id="deal-count-interested" style="font-size: 0.75rem; background: rgba(255,255,255,0.05); color: var(--text-secondary);">0</span>
+              </div>
+              <div class="deals-cards-container" id="deals-list-interested" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <p style="text-align: center; color: var(--text-muted); font-size: 0.8rem; font-style: italic; padding: 1rem 0;">No interested leads</p>
+              </div>
+            </div>
+
+            <!-- Column 2: Negotiating -->
+            <div class="deals-column" data-status="negotiating" style="background: rgba(5,5,8,0.3); border: 1px solid var(--border-color); border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; min-height: 480px; max-height: 650px; overflow-y: auto;">
+              <div class="column-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.75rem;">
+                <h4 style="color: #fff; margin: 0; font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                  <span class="dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--warning);"></span>
+                  Negotiating
+                </h4>
+                <span class="badge count-badge" id="deal-count-negotiating" style="font-size: 0.75rem; background: rgba(255,255,255,0.05); color: var(--text-secondary);">0</span>
+              </div>
+              <div class="deals-cards-container" id="deals-list-negotiating" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <p style="text-align: center; color: var(--text-muted); font-size: 0.8rem; font-style: italic; padding: 1rem 0;">No active negotiations</p>
+              </div>
+            </div>
+
+            <!-- Column 3: Closed Won -->
+            <div class="deals-column" data-status="closed" style="background: rgba(5,5,8,0.3); border: 1px solid var(--border-color); border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; min-height: 480px; max-height: 650px; overflow-y: auto;">
+              <div class="column-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.75rem;">
+                <h4 style="color: #fff; margin: 0; font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                  <span class="dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--success);"></span>
+                  Closed Won
+                </h4>
+                <span class="badge count-badge" id="deal-count-closed" style="font-size: 0.75rem; background: rgba(255,255,255,0.05); color: var(--text-secondary);">0</span>
+              </div>
+              <div class="deals-cards-container" id="deals-list-closed" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <p style="text-align: center; color: var(--text-muted); font-size: 0.8rem; font-style: italic; padding: 1rem 0;">No closed deals</p>
+              </div>
+            </div>
+
+            <!-- Column 4: Rejected -->
+            <div class="deals-column" data-status="rejected" style="background: rgba(5,5,8,0.3); border: 1px solid var(--border-color); border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; min-height: 480px; max-height: 650px; overflow-y: auto;">
+              <div class="column-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.75rem;">
+                <h4 style="color: #fff; margin: 0; font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                  <span class="dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--danger);"></span>
+                  Rejected
+                </h4>
+                <span class="badge count-badge" id="deal-count-rejected" style="font-size: 0.75rem; background: rgba(255,255,255,0.05); color: var(--text-secondary);">0</span>
+              </div>
+              <div class="deals-cards-container" id="deals-list-rejected" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <p style="text-align: center; color: var(--text-muted); font-size: 0.8rem; font-style: italic; padding: 1rem 0;">No rejected leads</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Campaign Logs Modal View -->
+      <div class="modal hidden" id="campaign-logs-modal">
+        <div class="modal-overlay" id="close-modal-overlay"></div>
+        <div class="modal-content glass-panel">
+          <div class="modal-header">
+            <div>
+              <h3 id="modal-campaign-title">Campaign Live Status Logs</h3>
+              <p id="modal-campaign-subtitle">Detailed sent progress and response results.</p>
+            </div>
+            <button class="btn-close-modal" id="btn-close-modal">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="modal-stats-row">
+              <div class="mini-stat">
+                <span class="lbl">Pending</span>
+                <span class="val text-yellow" id="modal-stat-pending">0</span>
+              </div>
+              <div class="mini-stat">
+                <span class="lbl">Sent</span>
+                <span class="val text-green" id="modal-stat-sent">0</span>
+              </div>
+              <div class="mini-stat">
+                <span class="lbl">Failed</span>
+                <span class="val text-red" id="modal-stat-failed">0</span>
+              </div>
+            </div>
+            <div class="logs-container" id="modal-logs-box">
+              <!-- Dynamically populated campaign specific logs -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warmup Settings Modal View -->
+      <div class="modal hidden" id="warmup-modal">
+        <div class="modal-overlay" id="close-warmup-overlay"></div>
+        <div class="modal-content glass-panel" style="max-width: 480px; width: 100%;">
+          <div class="modal-header">
+            <div>
+              <h3 style="color: #fff; margin: 0; font-size: 1.25rem;">SMTP Warmup Engine</h3>
+              <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 0.25rem 0 0 0;">Configure automatic daily quota scaling rules.</p>
+            </div>
+            <button class="btn-close-modal" id="btn-close-warmup-modal">✕</button>
+          </div>
+          <div class="modal-body" style="padding-top: 1rem;">
+            <form id="warmup-settings-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <input type="hidden" id="warmup-sender-id">
+              
+              <div class="form-group flex-row" style="align-items: center; gap: 0.75rem; background: rgba(255,255,255,0.02); padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid var(--border-color);">
+                <input type="checkbox" id="warmup-active-toggle" style="width: 20px; height: 20px; cursor: pointer;">
+                <label for="warmup-active-toggle" style="font-weight: 600; cursor: pointer; color: #fff; margin: 0;">Enable Active Warmup Mode</label>
+              </div>
+              
+              <div class="form-group">
+                <label for="warmup-limit-current" style="display: block; margin-bottom: 0.5rem; color: #fff; font-size: 0.85rem; font-weight: 600;">Current Daily Sending Limit</label>
+                <input type="number" id="warmup-limit-current" min="1" max="5000" value="10" style="width: 100%; padding: 0.8rem 1rem;">
+                <span class="input-tip">Maximum number of emails this account can send today.</span>
+              </div>
+              
+              <div class="form-group">
+                <label for="warmup-increment-daily" style="display: block; margin-bottom: 0.5rem; color: #fff; font-size: 0.85rem; font-weight: 600;">Daily Limit Increment Scale</label>
+                <input type="number" id="warmup-increment-daily" min="0" max="1000" value="5" style="width: 100%; padding: 0.8rem 1rem;">
+                <span class="input-tip">Amount the daily threshold automatically increments every 24 hours.</span>
+              </div>
+              
+              <div class="form-actions" style="display: flex; justify-content: flex-end; margin-top: 0.5rem;">
+                <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">Save Warmup Rules</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Message Banner -->
+      <div id="toast" class="toast hidden"></div>
+
+    </main>
+
+  </div>
+
+  <!-- Auth Overlay -->
+  <div class="auth-overlay hidden" id="auth-container">
+    <div class="auth-card glass-panel">
+      <div class="brand" style="justify-content: center; margin-bottom: 2rem;">
+        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4Z"/></svg>
+        <span class="brand-text">AeroSend</span>
+      </div>
+
+      <!-- Login Section -->
+      <div id="login-section">
+        <h2 style="color: #fff; text-align: center; margin-bottom: 0.5rem; font-size: 1.5rem; font-weight: 700;">Welcome Back</h2>
+        <p style="color: var(--text-secondary); text-align: center; margin-bottom: 1.5rem; font-size: 0.85rem;">Login to access your automated email outreach command.</p>
+        <form id="login-form" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" required placeholder="name@company.com" style="width: 100%; box-sizing: border-box;">
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••" style="width: 100%; box-sizing: border-box;">
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 0.9rem;">Sign In</button>
+        </form>
+        <p style="color: var(--text-secondary); text-align: center; margin-top: 1.5rem; font-size: 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; align-items: center;">
+          <span>Don't have an account? <a href="#" id="go-to-signup" style="color: var(--primary); font-weight: 600; text-decoration: none;">Sign Up</a></span>
+          <a href="#" id="go-to-forgot" style="color: var(--text-muted); font-size: 0.8rem; text-decoration: none; margin-top: 0.25rem;">Forgot Password?</a>
+        </p>
+      </div>
+
+      <!-- Signup Section -->
+      <div id="signup-section" class="hidden">
+        <h2 style="color: #fff; text-align: center; margin-bottom: 0.5rem; font-size: 1.5rem; font-weight: 700;">Create SaaS Account</h2>
+        <p style="color: var(--text-secondary); text-align: center; margin-bottom: 1.5rem; font-size: 0.85rem;">Register to start building high-intent leads databases.</p>
+        <form id="signup-form" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <label for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" required placeholder="e.g. John Doe" style="width: 100%; box-sizing: border-box;">
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <label for="signup-email">Email Address</label>
+            <input type="email" id="signup-email" required placeholder="name@company.com" style="width: 100%; box-sizing: border-box;">
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" required placeholder="••••••••" style="width: 100%; box-sizing: border-box;">
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 0.9rem;">Create Account</button>
+        </form>
+        <p style="color: var(--text-secondary); text-align: center; margin-top: 1.5rem; font-size: 0.85rem;">
+          Already have an account? <a href="#" id="go-to-login" style="color: var(--primary); font-weight: 600; text-decoration: none;">Sign In</a>
+        </p>
+      </div>
+
+      <!-- Forgot Password Section -->
+      <div id="forgot-password-section" class="hidden">
+        <h2 style="color: #fff; text-align: center; margin-bottom: 0.5rem; font-size: 1.5rem; font-weight: 700;">Reset Password</h2>
+        <p style="color: var(--text-secondary); text-align: center; margin-bottom: 1rem; font-size: 0.85rem;">Verify account details to reset your password.</p>
+        <form id="forgot-password-form" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <label for="forgot-email">Account Email</label>
+            <input type="email" id="forgot-email" required placeholder="name@company.com" style="width: 100%; box-sizing: border-box;">
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <label for="forgot-verification">Security Verification</label>
+            <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: -0.25rem; line-height: 1.3;">Enter your Full Name OR one of your configured SMTP sender emails.</span>
+            <input type="text" id="forgot-verification" required placeholder="Full Name or SMTP email" style="width: 100%; box-sizing: border-box;">
+          </div>
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <label for="forgot-new-password">New Password</label>
+            <input type="password" id="forgot-new-password" required placeholder="••••••••" style="width: 100%; box-sizing: border-box;">
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 0.9rem;">Reset Password</button>
+        </form>
+        <p style="color: var(--text-secondary); text-align: center; margin-top: 1.5rem; font-size: 0.85rem;">
+          Back to <a href="#" id="go-to-login-from-forgot" style="color: var(--primary); font-weight: 600; text-decoration: none;">Sign In</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Onboarding Overlay -->
+  <div class="onboarding-overlay hidden" id="onboarding-container">
+    <div class="onboarding-card glass-panel" style="max-width: 650px; width: 90%; padding: 3rem;">
+      <h2 style="color: #fff; text-align: center; margin-bottom: 0.75rem; font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em;">Configure Your Outreach Autopilot</h2>
+      <p style="color: var(--text-secondary); text-align: center; margin-bottom: 2.5rem; font-size: 0.95rem; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.5;">
+        AeroSend customizes your pre-seeded outreach campaign frameworks based on your primary acquisition funnel.
+      </p>
+
+      <div class="onboarding-cards-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem;">
+        <!-- Card Vendor -->
+        <div class="onboarding-choice-card" id="choice-vendor" style="border: 1px solid var(--border-color); padding: 1.75rem; border-radius: 16px; cursor: pointer; background: rgba(255,255,255,0.01); transition: var(--transition-medium); text-align: center; display: flex; flex-direction: column; gap: 1rem; align-items: center;">
+          <div class="onboarding-icon-box" style="width: 60px; height: 60px; border-radius: 12px; background: rgba(59, 130, 246, 0.1); color: #3b82f6; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;">📦</div>
+          <div>
+            <h4 style="color: #fff; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Vendor Outreach</h4>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4; margin: 0;">Connect with wholesale suppliers, private label manufacturers, and OEM builders.</p>
+          </div>
+        </div>
+        <!-- Card Client -->
+        <div class="onboarding-choice-card" id="choice-client" style="border: 1px solid var(--border-color); padding: 1.75rem; border-radius: 16px; cursor: pointer; background: rgba(255,255,255,0.01); transition: var(--transition-medium); text-align: center; display: flex; flex-direction: column; gap: 1rem; align-items: center;">
+          <div class="onboarding-icon-box" style="width: 60px; height: 60px; border-radius: 12px; background: rgba(16, 185, 129, 0.1); color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;">🎯</div>
+          <div>
+            <h4 style="color: #fff; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem;">Client Hunting</h4>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.4; margin: 0;">Pitch SEO audits, revenue growth strategies, and B2B partnership deals to prospects.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: center;">
+        <button type="button" class="btn btn-primary" id="btn-submit-onboarding" disabled style="padding: 0.9rem 3rem; font-size: 1rem; justify-content: center;">
+          Start AeroSend Command
+        </button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="modal hidden">
+      <div class="modal-overlay" onclick="closeEditProfileModal()"></div>
+      <div class="modal-content glass-panel" style="max-width: 440px;">
+        <div class="modal-header">
+          <h3>Edit Profile</h3>
+          <button class="modal-close-btn" onclick="closeEditProfileModal()">&times;</button>
+        </div>
+        <div class="modal-body" style="padding: 1.5rem;">
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label" for="edit-profile-name">Full Name</label>
+            <input type="text" id="edit-profile-name" class="form-input" placeholder="Your full name">
+          </div>
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label" for="edit-profile-email">Email Address</label>
+            <input type="email" id="edit-profile-email" class="form-input" placeholder="your@email.com">
+          </div>
+          <div class="form-group" style="margin-bottom: 0.5rem;">
+            <label class="form-label">Member Since</label>
+            <input type="text" id="edit-profile-joined" class="form-input" disabled style="opacity: 0.6; cursor: not-allowed;">
+          </div>
+        </div>
+        <div class="modal-footer" style="padding: 1rem 1.5rem; display: flex; gap: 0.75rem; justify-content: flex-end;">
+          <button class="btn btn-secondary btn-sm" onclick="closeEditProfileModal()">Cancel</button>
+          <button class="btn btn-primary btn-sm" onclick="saveProfileChanges()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="change-password-modal" class="modal hidden">
+      <div class="modal-overlay" onclick="closeChangePasswordModal()"></div>
+      <div class="modal-content glass-panel" style="max-width: 440px;">
+        <div class="modal-header">
+          <h3>Change Password</h3>
+          <button class="modal-close-btn" onclick="closeChangePasswordModal()">&times;</button>
+        </div>
+        <div class="modal-body" style="padding: 1.5rem;">
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label" for="current-password">Current Password</label>
+            <input type="password" id="current-password" class="form-input" placeholder="Enter current password">
+          </div>
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label" for="new-password">New Password</label>
+            <input type="password" id="new-password" class="form-input" placeholder="Enter new password (min 6 chars)">
+          </div>
+          <div class="form-group" style="margin-bottom: 0.5rem;">
+            <label class="form-label" for="confirm-new-password">Confirm New Password</label>
+            <input type="password" id="confirm-new-password" class="form-input" placeholder="Confirm new password">
+          </div>
+        </div>
+        <div class="modal-footer" style="padding: 1rem 1.5rem; display: flex; gap: 0.75rem; justify-content: flex-end;">
+          <button class="btn btn-secondary btn-sm" onclick="closeChangePasswordModal()">Cancel</button>
+          <button class="btn btn-primary btn-sm" onclick="saveNewPassword()">Update Password</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upgrade Plan Modal -->
+    <div id="upgrade-plan-modal" class="modal hidden">
+      <div class="modal-overlay" onclick="closeUpgradePlanModal()"></div>
+      <div class="modal-content glass-panel" style="max-width: 720px;">
+        <div class="modal-header">
+          <h3>Choose Your Plan</h3>
+          <button class="modal-close-btn" onclick="closeUpgradePlanModal()">&times;</button>
+        </div>
+        <div class="modal-body" style="padding: 1.5rem;">
+          <div class="pricing-grid">
+            <div class="pricing-card" id="plan-card-free">
+              <div class="pricing-card-header">
+                <span class="pricing-plan-name">Free</span>
+                <span class="pricing-price">$0<small>/mo</small></span>
+              </div>
+              <ul class="pricing-features">
+                <li>✓ 3 SMTP Accounts</li>
+                <li>✓ 500 Emails/day</li>
+                <li>✓ Basic Warmup</li>
+                <li>✓ Manual Campaigns</li>
+                <li class="disabled">✗ Autopilot Mode</li>
+                <li class="disabled">✗ Priority Support</li>
+              </ul>
+              <button class="btn btn-secondary btn-sm pricing-btn" disabled>Current Plan</button>
+            </div>
+            <div class="pricing-card featured" id="plan-card-pro">
+              <div class="pricing-card-popular">Most Popular</div>
+              <div class="pricing-card-header">
+                <span class="pricing-plan-name">Pro</span>
+                <span class="pricing-price">$29<small>/mo</small></span>
+              </div>
+              <ul class="pricing-features">
+                <li>✓ 10 SMTP Accounts</li>
+                <li>✓ 5,000 Emails/day</li>
+                <li>✓ Advanced Warmup</li>
+                <li>✓ Autopilot Mode</li>
+                <li>✓ Email Finder</li>
+                <li>✓ Priority Support</li>
+              </ul>
+              <button class="btn btn-primary btn-sm pricing-btn" onclick="selectPlan('pro')">Upgrade to Pro</button>
+            </div>
+            <div class="pricing-card" id="plan-card-enterprise">
+              <div class="pricing-card-header">
+                <span class="pricing-plan-name">Enterprise</span>
+                <span class="pricing-price">$99<small>/mo</small></span>
+              </div>
+              <ul class="pricing-features">
+                <li>✓ Unlimited SMTP</li>
+                <li>✓ Unlimited Emails</li>
+                <li>✓ White-Label</li>
+                <li>✓ Team Members</li>
+                <li>✓ Dedicated IP Pool</li>
+                <li>✓ 24/7 Support</li>
+              </ul>
+              <button class="btn btn-primary btn-sm pricing-btn" onclick="selectPlan('enterprise')" style="background: linear-gradient(135deg, #f59e0b, #d97706);">Contact Sales</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <script src="app.js?v=1.0.1"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "email-sending-tool",
+  "version": "1.0.0",
+  "description": "Professional Bulk Email Campaign Tool with Multi-Sender & Template Rotation, Delay Timers, and a Premium Dark Dashboard UI.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node db.js"
+  },
+  "keywords": [
+    "email",
+    "smtp",
+    "bulk-sender",
+    "scheduler",
+    "campaign",
+    "rotation"
+  ],
+  "author": "Antigravity",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "imapflow": "^1.3.5",
+    "nodemailer": "^6.9.13",
+    "playwright": "^1.60.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  }
+}

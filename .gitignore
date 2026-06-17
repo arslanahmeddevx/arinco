@@ -1,0 +1,46 @@
+# ========================
+# Dependencies
+# ========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ========================
+# Database (Private Data)
+# ========================
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+database.sqlite*
+
+# ========================
+# Environment Variables (SECRET - Never commit!)
+# ========================
+.env
+.env.local
+.env.production
+.env.*
+
+# ========================
+# Playwright Browsers (Large files)
+# ========================
+playwright-browsers/
+
+# ========================
+# Scratch / Temp files
+# ========================
+scratch/
+
+# ========================
+# OS Files
+# ========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========================
+# Logs
+# ========================
+*.log
+logs/
